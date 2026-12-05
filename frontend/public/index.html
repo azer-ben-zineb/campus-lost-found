@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <h1>Campus Lost &amp; Found</h1>
+        <p class="subtitle">Report lost belongings or help return found items across campus</p>
+      </div>
+      <div class="stats-bar" aria-label="Item statistics">
+        <div class="stat-pill stat-lost">
+          <span class="stat-value" id="stat-lost">0</span>
+          <span class="stat-label">Lost</span>
+        </div>
+        <div class="stat-pill stat-found">
+          <span class="stat-value" id="stat-found">0</span>
+          <span class="stat-label">Found</span>
+        </div>
+        <div class="stat-pill stat-resolved">
+          <span class="stat-value" id="stat-resolved">0</span>
+          <span class="stat-label">Resolved</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Report an Item Form -->
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Report an Item</h2>
+      <div id="form-message" class="alert hidden" role="status" aria-live="polite"></div>
+
+      <form id="report-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="type">Type *</label>
+            <select id="type" name="type" required>
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="Phone">Phone</option>
+              <option value="Keys">Keys</option>
+              <option value="Wallet">Wallet</option>
+              <option value="Bag">Bag</option>
+              <option value="Clothes">Clothes</option>
+              <option value="Documents">Documents</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Item Title *</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="e.g., Black iPhone 14, Blue backpack..."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="3"
+            placeholder="Helpful details (color, brand, distinguishing marks)..."
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              placeholder="e.g., Library, Cafeteria, Building A"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="date_reported">Date</label>
+            <input type="date" id="date_reported" name="date_reported" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact_name">Your Name</label>
+            <input
+              type="text"
+              id="contact_name"
+              name="contact_name"
+              placeholder="e.g., Alex Smith"
+            />
+          </div>
+          <div class="form-group">
+            <label for="contact_info">Contact Info *</label>
+            <input
+              type="text"
+              id="contact_info"
+              name="contact_info"
+              placeholder="Email, phone, or room number"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Report</button>
+      </form>
+    </section>
+
+    <!-- Items List & Filters -->
+    <section class="list-section" aria-labelledby="items-heading">
+      <div class="list-header">
+        <h2 id="items-heading">Reported Items</h2>
+        <div class="filters-bar">
+          <input
+            type="search"
+            id="filter-search"
+            placeholder="Search title or description..."
+            aria-label="Search items"
+          />
+          <select id="filter-type" aria-label="Filter by type">
+            <option value="">All Types</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Phone">Phone</option>
+            <option value="Keys">Keys</option>
+            <option value="Wallet">Wallet</option>
+            <option value="Bag">Bag</option>
+            <option value="Clothes">Clothes</option>
+            <option value="Documents">Documents</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option value="open">Open</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="items-container" class="items-grid">
+        <p class="empty-state">Loading items...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
